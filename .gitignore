@@ -1,0 +1,34 @@
+# Converted from the svn:ignore properties of the SVN working copy.
+# Each entry is anchored to the directory where the property was set (svn:ignore is not recursive).
+
+# output of scripts/build-nar.ps1 and scripts/build-site.ps1
+/build/
+
+# ghost root
+/*.dau
+/profile.txt
+/ngm.dat
+/updates.txt
+/*.nar
+/*.spx
+/Thumbs.db
+
+# ghost/master
+/ghost/master/profile
+/ghost/master/var
+/ghost/master/*.dau
+/ghost/master/aya5_variable.cfg
+/ghost/master/ssp_shiori_log.txt
+/ghost/master/updates.txt
+/ghost/master/*.cfg
+/ghost/master/*.spx
+/ghost/master/*.bak
+/ghost/master/*.log
+
+# shell/master
+/shell/master/profile
+/shell/master/var
+/shell/master/*.dau
+/shell/master/aya5_variable.cfg
+/shell/master/*.spx
+/shell/master/Thumbs.db

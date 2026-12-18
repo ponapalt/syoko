@@ -1,0 +1,93 @@
+﻿//通常メニュー
+MenuItem
+{
+	E.MakeLongText(_argv[0],46)
+}
+
+//半分メニュー
+MenuItemHalf
+{
+	E.MakeLongText(_argv[0],22)
+}
+
+//**** メインメニューの展開 *************************************************************
+
+//---- メインメニュー展開 ---------------------------------------------------------------
+OnChoiceSelect.OpenMenu
+{
+	"\h\s[5]%(username)、なんでしょう？\w9\w9\u\s[10]うむっ！\w5黙って選ぶがよい！"
+	--
+	"\_q\h\n\n/
+	\![*]\q[%(MenuItem('とりあえずしゃべれ')),AITALK]\n/
+	\![*]\q[%(MenuItem('館内放送設定')),TALKINTERVAL]\n/
+	\![*]\q[%(MenuItem('ポイントカード登録')),USERNAME]\n/
+//	\![*]\q[%(MenuItem('次のメニューへ')),OpenMenuSub]\n/
+	\![*]\q[%(MenuItem('キャンセル')),CANCEL]\n/
+	\_q\e"
+}
+
+OnChoiceSelect.OpenMenuSub
+{
+	"\h\s[4]はうっ。実は開発中でないんです～。\w9\w9\u人呼んでそれをダミーというッ！\h\n\n\![*]\q[前のメニューへ,OpenMenu]"
+}
+
+
+//**** メニュー項目選択 *****************************************************************
+
+//---- OnChoiceSelectイベント -----------------------------------------------------------
+OnChoiceSelect.AITALK
+{
+	//---- 明示的にAIトーク開始を指示
+	OnAITalk
+}
+
+OnChoiceSelect.USERNAME
+{
+	USERNAME.StartInput
+}
+
+//-----------------喋り頻度設定
+OnChoiceSelect.TALKINTERVAL
+{
+	//---- トーク頻度の調整
+	"\h\s[5]館内放送…おしゃべり頻度の設定です～。\w9\w9\u\s[10]うむっ！漢なら即マシンガントークだ！\w9\w9\h\n\n[half]\s[4]それ、ただの暴走ですよ師匠……\n\n/
+	\![*]\q[%(MenuItem('マシンガン（30秒）')),TALKINTERVAL.0]\n/
+	\![*]\q[%(MenuItem('ふつう（1分）')),TALKINTERVAL.1]\n/
+	\![*]\q[%(MenuItem('ひかえめ（3分）')),TALKINTERVAL.2]\n/
+	\![*]\q[%(MenuItem('思い出した頃に（10分）')),TALKINTERVAL.3]/
+	\e"
+}
+
+OnChoiceSelect.TALKINTERVAL.0
+{
+	aitalkinterval = 30
+	"\h\s[5]ひたすら喋ってほしいそうです～。\w9\w9\u\s[10]翔子！ネタの在庫がもうないぞ！\w9\n作者に追加注文を出しておくのだ！\w9\w9\h\s[4]\n\n[half]そ、それ\w5…\w5…\w5あまり言わないほうが\w5…\w5…\e"}
+
+OnChoiceSelect.TALKINTERVAL.1
+{
+	aitalkinterval = 60
+	"\h\s[30]師匠～。ふつうってどのくらいですか～？\w9\w9\u\s[10]うむ。普通とはだ、列車がすべての駅に止まるかのような盤石で律儀な喋り方のことだ！\w9\w9\h\n\n[half]\s[33]うわっ、そんな深い意味があったんですかっ！？\w9\w9\u\n\n[half]その通りだ！普通列車のない鉄道はない！\w9\n普通とはすべての基本なのだ翔子！\w9\w9\h\n\n[half]\s[5]わっかりましたぁ～！\e"}
+
+OnChoiceSelect.TALKINTERVAL.2
+{
+	aitalkinterval = 180
+	"\h\s[6]控えめ、控えめ……\w9\w9\u\s[10]そう！控えめとは日本人の美的感覚のうちの一つだ！\n\w9きちんとマスターしないと日本一のレジ打ちファイターにはなれんぞ！\e"
+}
+
+OnChoiceSelect.TALKINTERVAL.3
+{
+	aitalkinterval = 600
+	"\h\s[4]ほとんど黙ってろと言われました、師匠～。\w9\w9\u\s[10]うむ。仕方あるまい。\w9\nたまには黙っているのも良いだろう！\e"
+}
+
+//-----キャンセル2題
+OnChoiceSelect.CANCEL
+{
+	//---- キャンセルされた
+	"\h\s[4]はうっ。\w9\nし、師匠～、技をキャンセルされましたぁ～\w5…\w5…\w9\w9\u何を弱音を吐いている！\w9\nなら精進するまでだ！今日も特訓だ来いっ！！！\w9\w9\h\n\n[half]\s[5]アイアイサ～！\e"
+}
+
+OnChoiceSelect.CLOSE
+{
+	"\e"
+}

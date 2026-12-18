@@ -1,0 +1,8 @@
+ghost/master/aya5_variable.cfg,noupdate,nonar
+ghost/master/ayame.log,noupdate,nonar
+ghost/master/AyaTest.bat,noupdate,nonar
+ghost/master/AyaTest.jar,noupdate,nonar
+ghost/master/tama.exe,noupdate,nonar
+shell/master/_CATALOG.VIX,noupdate,nonar
+profile.txt,noupdate,nonar
+ngm.dat,noupdate,nonar

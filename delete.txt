@@ -1,0 +1,6 @@
+ghost/master/aya.dll
+ghost/master/aya.txt
+ghost/master/aya_variable.cfg
+ghost/master/aya_change.dic
+ghost/master/aya5.txt
+ghost/master/aya5.dll

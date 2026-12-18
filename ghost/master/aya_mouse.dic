@@ -1,0 +1,118 @@
+﻿//**** 撫で反応 *************************************************************************
+
+//---- OnMouseMoveイベント --------------------------------------------------------------
+OnMouseMove
+{
+	//---- reference[3]を見て、本体側かkero側かを判断する
+	if TOINT(reference[3]) == 0
+	{
+		//---- 本体側の撫で
+		MouseMoveSakura
+	}
+	else
+	{
+		//---- kero側の撫で
+		MouseMoveKero
+	}
+}
+
+//---- 本体側の撫で反応 -----------------------------------------------------------------
+MouseMoveSakura
+{
+	if reference[4] != ""
+	{
+		//----どこかが撫でられている
+		stroke++
+		//---- 撫でられた量が一定量に達したら「なでられている」と判断
+		if stroke >= 64
+		{
+			//---- 撫でられた。撫でられた部位を見てトークする
+			EVAL("MouseNade.0.%(reference[4])")
+			stroke = 0
+		}
+	}
+	else
+	{
+		// 定義された部位はどこも撫でられていない
+		stroke = 0
+	}
+}
+
+MouseNade.0.Head
+{
+}
+
+//---- kero側の撫で反応 -----------------------------------------------------------------
+MouseMoveKero
+{
+	//---- なし
+}
+
+
+//**** つつかれ反応 *********************************************************************
+
+//---- OnMouseDoubleClickイベント -------------------------------------------------------
+OnMouseDoubleClick
+{
+	_name = "MouseDoubleClick.%(reference[3]).%(reference[4])"
+	if ISFUNC(_name) {
+		EVAL(_name)
+		return
+	}
+	
+	_name = "MouseDoubleClick.%(reference[3])"
+	if ISFUNC(_name) {
+		EVAL(_name)
+		return
+	}
+}
+
+//---- 本体側のつつかれ反応 -------------------------------------------------------------
+MouseDoubleClick.0.Face
+{
+	"\h\s[4]はうっ\w5…\w5…\e"
+}
+
+MouseDoubleClick.0
+{
+	OnChoiceSelect.OpenMenu
+}
+
+//---- kero側のつつかれ反応 -------------------------------------------------------------
+MouseDoubleClick.1.Tail
+{
+	OnAITalk
+}
+
+MouseDoubleClick.1.Ear
+{
+	"\h\s[0]\u\s[17]この芸術的なまでにそそり立った耳に狼藉を働くとは！\w9\nゆるさん！\w9\w9\h\s[4]師匠、\w5それはつけ耳…\w9\u\n\nつけてなどいない！"
+}
+
+MouseDoubleClick.1
+{
+	"\h\s[0]\u\s[17]ううむっ！\w5よい突きだ！！\w9\n一緒にレジ打ちの道を歩んでみないか！！\w9\w9\h\s[4]あまり関係ないと思いますけど\w5…\w5…"
+}
+
+//**** マウスホイール *************************************************************************
+OnMouseWheel
+{
+	if TOINT(reference[2]) > 0
+	{
+		EVAL("MouseWheel.Up.%(reference[3]).%(reference[4])")
+	}
+	else
+	{
+		EVAL("MouseWheel.Down.%(reference[3]).%(reference[4])")
+	}
+}
+
+MouseWheel.Up.0.Skirt
+{
+	"\h\s[32]ひあぁっ！？\e"
+}
+
+MouseWheel.Down.0.Skirt
+{
+	"\h\s[4]のび～るのび～る……\w9\w9\u\s[17]大事なスーツを引っ張るとは何事だっ！\e"
+}

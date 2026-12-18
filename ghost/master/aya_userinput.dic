@@ -1,0 +1,87 @@
+﻿#define USERNAME_KEISYOUDEFINE "さん|くん|ちゃん|様|さま|殿"
+
+OnUserInput.USERNAME
+{
+	if SYCheckNameKeishou(reference[1]) == 0
+	{
+		username_temp = reference[1]
+		_keisyouarray = SPLIT(USERNAME_KEISYOUDEFINE,'|')
+		_n = ARRAYSIZE(_keisyouarray)
+		_keisyouchoice = ""
+		
+		for _i = 0 ; _i < _n ; _i++
+		{
+			_keisyouchoice += "\![*]\q["
+			_keisyouchoice += _keisyouarray[_i]
+			_keisyouchoice += ",OnUserName.UserNameKeisyou,"
+			_keisyouchoice += _keisyouarray[_i]
+			_keisyouchoice += "]\n"
+		}
+		
+		"\h\s[5]敬称はどういたしましょう？\n\n%(_keisyouchoice)\![*]\q[(呼び捨て),OnUserName.UserNameKeisyou,]\e"
+	}
+	else
+	{
+		username = reference[1]
+		teachusername = 1
+		USERNAME.EndInput
+	}
+}
+
+OnUserName.UserNameKeisyou
+{
+	username_temp += reference[0]
+	username = username_temp
+	USERNAME.EndInput
+}
+
+USERNAME.EndInput
+{
+	teachusername = 1
+	"\h\s[5]%(username)ですね！\w9\nそれでは、次回のご利用からポイントが貯まり、色々な景品と交換\w5…\w5…\w9\w9\u\s[10]何っ！ポイントサービスなど邪道だ！\w9\n商売人なら価格で勝負だっ！\w9\w9\h\n\n[half]\s[4]そんないきなり否定しないでくださいよぉ～\w5…\w5…\e"
+}
+
+USERNAME.StartInput
+{
+	if username_backup != ""
+	{
+		if username == username_backup
+		{
+			"\h\s[0]すでに%(username_backup)という名前と顧客部(システム)から承っておりますが、\w5どういたしましょう？\n\n\![*]\q[それでいいよ,UseDefaultUserName]\n\![*]\q[名前変更,OpenUserNameBox]\e"
+		}
+		else
+		{
+			"\h\s[0]すでに%(username_backup)という名前と顧客部(システム)から、\w5%(username)という名前とあなたから承っておりますが、\w5どういたしましょう？\n\n\![*]\q[顧客部のほう(システム設定),UseDefaultUserName]\n\![*]\q[別に名前設定,OpenUserNameBox]\n\![*]\q[そのままでいいよ,NameInputCancel]\e"
+		}
+	}
+	else
+	{
+		OnChoiceSelect.OpenUserNameBox
+	}
+}
+
+OnChoiceSelect.OpenUserNameBox
+{
+	"\h\s[5]それでは、申し込み用紙に名前をどうぞ～。\![open,inputbox,USERNAME,-1,%username]\e"
+}
+
+OnChoiceSelect.UseDefaultUserName
+{
+	if username_backup != ""
+	{
+		teachusername = 0
+		username = username_backup
+	}
+	OnChoiceSelect.NameInputCancel
+}
+
+OnChoiceSelect.NameInputCancel
+{
+	"\h\s[5]分かりました～。\e"
+}
+
+
+SYCheckNameKeishou
+{
+	RE_SEARCH(_argv[0],'(' + USERNAME_KEISYOUDEFINE + ')$')
+}

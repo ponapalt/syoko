@@ -1,0 +1,18 @@
+charset,Shift_JIS
+type,ghost
+
+craftman,syoko developing team
+craftmanw,[SSPBT/GL02]翔子開発チーム
+craftmanurl,http://www6.airnet.ne.jp/nyago/
+
+name,レジ打ちファイター翔子
+sakura.name,翔子
+kero.name,師匠
+
+shiori,yaya.dll
+
+id,Syoko
+title,CashRegister
+
+updateurl,http://ssp.shillest.net/ghost/syoko/
+

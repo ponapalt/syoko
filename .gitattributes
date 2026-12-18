@@ -1,0 +1,12 @@
+* text=auto eol=lf
+
+*.dll binary
+*.exe binary
+*.png binary
+*.pna binary
+*.ico binary
+*.mp3 binary
+*.ayc binary
+*.nar binary
+*.dau binary
+*.zip binary

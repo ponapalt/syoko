@@ -1,0 +1,4 @@
+charset,Shift_JIS
+type,ghost
+name,レジ打ちファイター翔子
+directory,syoko

@@ -1,0 +1,139 @@
+﻿///////// 文　ゴーストテンプレート
+///////// 文字列リソース辞書
+///////// copyright (C) 2002-2003 umeici.
+
+//**** 文字列リソース *******************************************************************
+
+//---- ユーザー名 -----------------------------------------------------------------------
+WORD_username
+{
+	username
+}
+
+//---- ネットワーク更新の基準位置となるURL ----------------------------------------------
+WORD_homeurl
+{
+	'http://ssp.shillest.net/ghost/syoko/'
+}
+
+//---- ポータルサイトのボタンキャプション -----------------------------------------------
+WORD_portalrootbutton.caption
+{
+	"うかがかりんく(&T)"
+}
+
+//---- ポータルサイトのリスト -----------------------------------------------------------
+WORD_sakura.portalsites
+{
+	E.LinkMenuConvert(WORD_sakura.portalsitesEX)
+}
+
+
+WORD_sakura.portalsitesEX : array
+{
+	'---動作環境---						| 												| '
+	'CROW								| http://crow.aqrs.jp/							| '
+	'SSP BUGTRAQ						| http://ssp.shillest.net/						| '
+	'---ゴーストコア---					| 												| '
+	'::: et cetera.(文)					| http://umeici.hp.infoseek.co.jp/etcetera/		| '
+	'---その他---						| 												| '
+	'Marble Note						| http://marble.tarenari.jp/					| '
+	'文wiki「文屋」						| http://emily.nanika.jp/ayaya/					| '
+	'SSTP Bottle						| http://bottle.mikage.to/						| '
+}
+
+//---- 本体側おすすめサイトのボタンキャプション -----------------------------------------
+WORD_recommendrootbutton.caption
+{
+	"翔子のおすすめ(&R)"
+}
+
+//---- 本体側おすすめサイトのリスト -----------------------------------------------------
+WORD_sakura.recommendsites
+{
+	E.LinkMenuConvert(WORD_sakura.recommendsitesEX)
+}
+
+WORD_sakura.recommendsitesEX : array
+{
+	'---製作者Web---					| 													| '
+	'にゃごな声溜め						| http://www6.airnet.ne.jp/nyago/					| '
+	'---おすすめ---						| 													| '
+	'かそけくかたれ(涼璃)				| http://kasokeku.cool.ne.jp/						| '
+	'ひまわりの咲く丘(空)				| http://himawari.sakura.vg/						| '
+}
+
+//---- kero側おすすめサイトのボタンキャプション -----------------------------------------
+WORD_kero.recommendbuttoncaption
+{
+	"れじわーるど(&R)"
+}
+
+//---- kero側おすすめサイトのリスト -----------------------------------------------------
+WORD_kero.recommendsites
+{
+	E.LinkMenuConvert(WORD_kero.recommendsitesEX)
+}
+
+WORD_kero.recommendsitesEX : array
+{
+	'なっしんぐ							| 													| '
+}
+
+//---- ネットワーク更新ボタンのキャプション ---------------------------------------------
+WORD_updatebutton.caption
+{
+	"レジ修行[更新](&U)"
+}
+
+//---- readmeボタンのキャプション -------------------------------------------------------
+WORD_readmebutton.caption
+{
+	"読んでね(&G)"
+}
+
+//---- 消滅指示ボタンのキャプション -----------------------------------------------------
+WORD_vanishbutton.caption
+{
+	"さいなら(&V)"
+}
+
+//---- 消滅指示ボタン表示切り替え -------------------------------------------------------
+WORD_vanishbutton.visible
+{
+	//---- "0"で非表示、それ以外で表示
+	"1"
+}
+
+//---- SHIORI 関連情報 ------------------------------------------------------------------
+WORD_version
+{
+	GETSETTING(AYAINFO_VERSION)
+}
+
+WORD_craftman
+{
+	'umeici'
+}
+
+WORD_craftmanw
+{
+	'梅市'
+}
+
+WORD_name
+{
+	'AYA'
+}
+
+//---- Owned SSTP 用 uniqueid 取得 ------------------------------------------------------
+WORD_uniqueid
+{
+	uniqueid = reference[0]
+}
+
+//---- Origin1 ----
+WORD_useorigin1
+{
+	"1"
+}

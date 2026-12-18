@@ -1,0 +1,95 @@
+﻿OnGhostLoad
+{
+	username_backup = ""
+	
+	if ! username || STRLEN(username) == 0 {
+		username = 'お客様'
+	}
+}
+
+OnGhostUnload
+{
+	ERASEVAR('basewarename_defined')
+	ERASEVAR('stroke')
+	ERASEVAR('mikireflag')
+	ERASEVAR('sakurahwnd')
+	ERASEVAR('kerohwnd')
+	ERASEVAR('sakurablnhwnd')
+	ERASEVAR('keroblnhwnd')
+	
+	ERASEVAR('ghostcloseevent_notified')
+	ERASEVAR('communicateratio')
+	
+	ERASEVAR('displaybpp')
+	ERASEVAR('displaywidth')
+	ERASEVAR('displayheight')
+	
+	ERASEVAR('sakuraname')
+	ERASEVAR('keroname')
+	
+	ERASEVAR('basewareversion')
+	ERASEVAR('uniqueid')
+
+}
+
+OnNotifyUserInfo
+{
+	username_backup = reference[0]
+	
+	if STRLEN(username_backup) {
+		if SYCheckNameKeishou(username_backup) == 0 {
+			username_backup += "さん"
+		}
+	}
+	
+	if teachusername == 0 
+	{
+		username = username_backup
+		_birth = SPLIT(reference[2],',')
+		birthday.y = TOINT(_birth[0])
+		birthday.m = TOINT(_birth[1])
+		birthday.d = TOINT(_birth[2])
+	}
+}
+
+//---- basewareversion ----------------------------------------------------------------
+WORD_basewareversion
+{
+	basewareversion = reference[0]
+	if reference[1] != ""
+	{
+		basewarename = reference[1]
+		basewarename_defined = 1
+	}
+}
+
+sakuraname
+{
+	'翔子'
+}
+
+keroname
+{
+	'師匠'
+}
+
+OnUserInput
+{
+	EVAL("OnUserInput.%(reference[0])")
+}
+
+OnChoiceSelect
+{
+	EVAL("OnChoiceSelect.%(reference[0])")
+}
+
+/*OnTranslateInternal
+{
+	_argv[0]
+}*/
+
+//---- サーフィスの状態初期化 -------------------------------------------
+E.SurfaceStateInit
+{
+	'' //NONE
+}
