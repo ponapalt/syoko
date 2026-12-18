@@ -118,3 +118,4 @@
 
 - 辞書のエラーを残さない。`scripts/check.ps1` を通す
 - シェルの画像は、作者の了承なしに編集しない
+- metainfo（`.ukagaka/`）の UUID は、metainfo のフォルダの URL（https://ponadocs.shillest.net/syoko/.ukagaka/ ）から計算した。URL を変えたら計算し直す。`.ukagaka/preview/` の立ち絵（`sakura.png` はサーフェス 0、`kero.png` はサーフェス 10）は、シェルの画像を `scripts/dump-surface.ps1` で合成したもの。シェルを変えたら作り直す

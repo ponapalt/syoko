@@ -16,3 +16,4 @@ title,CashRegister
 
 homeurl,https://ponadocs.shillest.net/syoko/
 
+metainfo,https://ponadocs.shillest.net/syoko/.ukagaka/

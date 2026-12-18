@@ -1,0 +1,12 @@
+//meta info
+type,ghost
+name,レジ打ちファイター翔子
+uuid,sexll8uqZ2MozxmUTG+V1Q==
+sakura.name,翔子
+kero.name,師匠
+has_terms,0
+craftman,syoko developing team
+craftmanurl,http://www6.airnet.ne.jp/nyago/
+homeurl,https://ponadocs.shillest.net/syoko/
+languages,Japanese
+tags,all-ages,original,female,comedy,animal,communicate
