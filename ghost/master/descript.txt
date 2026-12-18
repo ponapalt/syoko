@@ -14,5 +14,5 @@ shiori,yaya.dll
 id,Syoko
 title,CashRegister
 
-updateurl,http://ssp.shillest.net/ghost/syoko/
+homeurl,https://ponadocs.shillest.net/syoko/
 

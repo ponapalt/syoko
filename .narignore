@@ -49,5 +49,8 @@ yaya_variable.cfg
 /.narignore
 /.updateignore
 
+# introduction page of the ghost for GitHub Pages (scripts/build-site.ps1 copies it over the site)
+/site/
+
 # balloon images of sstp.ps1 -Balloon, left only when the script was stopped midway
 /ghost/master/devkit-balloon-*/

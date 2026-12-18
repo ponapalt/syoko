@@ -8,7 +8,7 @@
 - 名前（`ghost/master/descript.txt` の `name`）: レジ打ちファイター翔子（`id` は Syoko、`title` は CashRegister）
 - キャラクター（`sakura.name` / `kero.name`）: `\0` は翔子、`\1` は師匠
 - 作者（`craftman` / `craftmanw`）: syoko developing team / [SSPBT/GL02]翔子開発チーム。連絡先は `craftmanurl`
-- 配布先・ネットワーク更新の URL: （`homeurl` / `updateurl`。`descript.txt` を見る）
+- 配布先・ネットワーク更新の URL: https://ponadocs.shillest.net/syoko/ （GitHub Pages。`homeurl`）。以前の配布先は http://ssp.shillest.net/ghost/syoko/（`updateurl`）
 - 元にしたテンプレートやゴースト: 汎用栞「文」のゴーストテンプレート（umeici 作。辞書の見出しに残っている）
 - SHIORI: YAYA（`yaya.dll` 6.08.11.0、Tc608-11 = 600 系）。辞書もそのほかのテキストも文字コードは UTF-8（BOM なし）。`ghost/master/yaya.txt` の `charset.*` は、`yaya.txt` 自体を ASCII だけで書いたうえで、すべて UTF-8
 - YAYA の仕様書: https://yaya-shiori.github.io/yaya-docs/ （文法と関数は推測で書かず、ここで確かめる）
@@ -105,7 +105,16 @@
 - 時刻は `hour`、`hour12`、`minute` などのシステム辞書の関数を使う（`hour12` は正午に 0 を返す。12 が欲しいときは `hour12ex`）
 - 注意: 既存のトークの口調と語尾に合わせる。師匠の台詞は大声で言い切る形
 
+## 配布の仕組み
+
+- push → `auto check` が通る → `auto deploy`（`.github/workflows/auto_deploy.yml`）が、`build-site.ps1` でサイトを作って Pages に出す。nar `syoko.nar` は Releases（タグ `latest`）にも置く。`main` と `master` のどちらのブランチの push でも動く
+- ネットワーク更新ファイル（`updates2.dau`、`updates.txt`）は git で管理せず、デプロイのたびに作る。`.narignore` と `.updateignore` が、nar と更新ファイルに入れないものを決める
+- `delete.txt` は、更新で利用者の手元から消すファイルを書く。辞書やファイルを消したら足す
+
 ## 独自のルール
+
+- `ghost/master/descript.txt` の `homeurl` と `aya_string.dic` の `On_homeurl` は、配布先 URL（上の「このゴーストについて」）をそろえる。ゴーストの起動中は `On_homeurl` が優先される
+- 以前の配布先（http://ssp.shillest.net/ghost/syoko/）から更新している利用者を新しい `homeurl` へ移す作業は、配布先のサーバー側の作業で、このリポジトリでは行わない
 
 - 辞書のエラーを残さない。`scripts/check.ps1` を通す
 - シェルの画像は、作者の了承なしに編集しない

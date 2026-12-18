@@ -13,7 +13,7 @@ On_username
 //---- ネットワーク更新の基準位置となるURL ----------------------------------------------
 On_homeurl
 {
-	'http://ssp.shillest.net/ghost/syoko/'
+	'https://ponadocs.shillest.net/syoko/'
 }
 
 //---- ポータルサイトのボタンキャプション -----------------------------------------------
