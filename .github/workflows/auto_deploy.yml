@@ -112,7 +112,7 @@ jobs:
 
           | File | English | 日本語 |
           |---|---|---|
-          | syoko.nar | The ghost "Syoko the Cashier Fighter" | ゴースト「レジ打ちファイター翔子」 |
+          | syoko.nar | The ghost "レジ打ちファイター翔子" (Syoko) | ゴースト「レジ打ちファイター翔子」 |
 
           The older file is removed on every deploy. The download URL does not change.
           古いファイルはデプロイのたびに削除されます。ダウンロード URL は変わりません。
