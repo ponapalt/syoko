@@ -3,7 +3,7 @@ type,ghost
 
 craftman,syoko developing team
 craftmanw,[SSPBT/GL02]翔子開発チーム
-craftmanurl,http://www6.airnet.ne.jp/nyago/
+craftmanurl,https://github.com/ponapalt/syoko
 
 name,レジ打ちファイター翔子
 sakura.name,翔子

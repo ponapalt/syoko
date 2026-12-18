@@ -7,7 +7,7 @@
 
 - 名前（`ghost/master/descript.txt` の `name`）: レジ打ちファイター翔子（`id` は Syoko、`title` は CashRegister）
 - キャラクター（`sakura.name` / `kero.name`）: `\0` は翔子、`\1` は師匠
-- 作者（`craftman` / `craftmanw`）: syoko developing team / [SSPBT/GL02]翔子開発チーム。連絡先は `craftmanurl`
+- 作者（`craftman` / `craftmanw`）: syoko developing team / [SSPBT/GL02]翔子開発チーム。連絡先は https://github.com/ponapalt/syoko （`craftmanurl`。以前は http://www6.airnet.ne.jp/nyago/ だった）
 - 配布先・ネットワーク更新の URL: https://ponadocs.shillest.net/syoko/ （GitHub Pages。`homeurl`）。以前の配布先は http://ssp.shillest.net/ghost/syoko/（`updateurl`）
 - 元にしたテンプレートやゴースト: 汎用栞「文」のゴーストテンプレート（umeici 作。辞書の見出しに残っている）
 - SHIORI: YAYA（`yaya.dll` 6.08.11.0、Tc608-11 = 600 系）。辞書もそのほかのテキストも文字コードは UTF-8（BOM なし）。`ghost/master/yaya.txt` の `charset.*` は、`yaya.txt` 自体を ASCII だけで書いたうえで、すべて UTF-8

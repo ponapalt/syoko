@@ -6,7 +6,7 @@ sakura.name,翔子
 kero.name,師匠
 has_terms,0
 craftman,syoko developing team
-craftmanurl,http://www6.airnet.ne.jp/nyago/
+craftmanurl,https://github.com/ponapalt/syoko
 homeurl,https://ponadocs.shillest.net/syoko/
 languages,Japanese
 tags,all-ages,original,female,comedy,animal,communicate
