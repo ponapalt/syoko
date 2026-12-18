@@ -9,4 +9,4 @@ craftman,syoko developing team
 craftmanurl,https://github.com/ponapalt/syoko
 homeurl,https://ponadocs.shillest.net/syoko/
 languages,Japanese
-tags,all-ages,original,female,comedy,animal,communicate
+tags,all-ages,original,female,comedy,animal
