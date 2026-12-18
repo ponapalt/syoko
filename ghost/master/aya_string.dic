@@ -5,25 +5,25 @@
 //**** 文字列リソース *******************************************************************
 
 //---- ユーザー名 -----------------------------------------------------------------------
-WORD_username
+On_username
 {
 	username
 }
 
 //---- ネットワーク更新の基準位置となるURL ----------------------------------------------
-WORD_homeurl
+On_homeurl
 {
 	'http://ssp.shillest.net/ghost/syoko/'
 }
 
 //---- ポータルサイトのボタンキャプション -----------------------------------------------
-WORD_portalrootbutton.caption
+On_portalrootbutton.caption
 {
 	"うかがかりんく(&T)"
 }
 
 //---- ポータルサイトのリスト -----------------------------------------------------------
-WORD_sakura.portalsites
+On_sakura.portalsites
 {
 	E.LinkMenuConvert(WORD_sakura.portalsitesEX)
 }
@@ -43,13 +43,13 @@ WORD_sakura.portalsitesEX : array
 }
 
 //---- 本体側おすすめサイトのボタンキャプション -----------------------------------------
-WORD_recommendrootbutton.caption
+On_recommendrootbutton.caption
 {
 	"翔子のおすすめ(&R)"
 }
 
 //---- 本体側おすすめサイトのリスト -----------------------------------------------------
-WORD_sakura.recommendsites
+On_sakura.recommendsites
 {
 	E.LinkMenuConvert(WORD_sakura.recommendsitesEX)
 }
@@ -64,13 +64,13 @@ WORD_sakura.recommendsitesEX : array
 }
 
 //---- kero側おすすめサイトのボタンキャプション -----------------------------------------
-WORD_kero.recommendbuttoncaption
+On_kero.recommendbuttoncaption
 {
 	"れじわーるど(&R)"
 }
 
 //---- kero側おすすめサイトのリスト -----------------------------------------------------
-WORD_kero.recommendsites
+On_kero.recommendsites
 {
 	E.LinkMenuConvert(WORD_kero.recommendsitesEX)
 }
@@ -81,59 +81,32 @@ WORD_kero.recommendsitesEX : array
 }
 
 //---- ネットワーク更新ボタンのキャプション ---------------------------------------------
-WORD_updatebutton.caption
+On_updatebutton.caption
 {
 	"レジ修行[更新](&U)"
 }
 
 //---- readmeボタンのキャプション -------------------------------------------------------
-WORD_readmebutton.caption
+On_readmebutton.caption
 {
 	"読んでね(&G)"
 }
 
 //---- 消滅指示ボタンのキャプション -----------------------------------------------------
-WORD_vanishbutton.caption
+On_vanishbutton.caption
 {
 	"さいなら(&V)"
 }
 
 //---- 消滅指示ボタン表示切り替え -------------------------------------------------------
-WORD_vanishbutton.visible
+On_vanishbutton.visible
 {
 	//---- "0"で非表示、それ以外で表示
 	"1"
 }
 
-//---- SHIORI 関連情報 ------------------------------------------------------------------
-WORD_version
-{
-	GETSETTING(AYAINFO_VERSION)
-}
-
-WORD_craftman
-{
-	'umeici'
-}
-
-WORD_craftmanw
-{
-	'梅市'
-}
-
-WORD_name
-{
-	'AYA'
-}
-
-//---- Owned SSTP 用 uniqueid 取得 ------------------------------------------------------
-WORD_uniqueid
-{
-	uniqueid = reference[0]
-}
-
 //---- Origin1 ----
-WORD_useorigin1
+On_useorigin1
 {
 	"1"
 }

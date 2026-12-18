@@ -317,47 +317,47 @@ group_false
 
 //**** 単語取得イベント *****************************************************************
 
-WORD_\ms
+On_\ms
 {
 	ms
 }
 
-WORD_\mz
+On_\mz
 {
 	mz
 }
 
-WORD_\ml
+On_\ml
 {
 	ml
 }
 
-WORD_\mc
+On_\mc
 {
 	mc
 }
 
-WORD_\mh
+On_\mh
 {
 	mh
 }
 
-WORD_\mt
+On_\mt
 {
 	mt
 }
 
-WORD_\me
+On_\me
 {
 	me
 }
 
-WORD_\mp
+On_\mp
 {
 	mp
 }
 
-WORD_\dms
+On_\dms
 {
 	dms
 }

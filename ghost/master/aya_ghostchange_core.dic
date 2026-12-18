@@ -22,7 +22,7 @@ GhostChangeCallCore
 {
 	_script = ''
 	change_plain_talk = E.RemoveSakuraScript(reference[1])
-	E.RegisterTempVar('change_plain_talk')
+	SHIORI3FW.RegisterTempVar('change_plain_talk')
 	
 	//フルネームで探索
 	_fname = E.TranslateSystemChar(CUTSPACE(reference[2]))
@@ -73,7 +73,6 @@ GhostChangeCallCore
 //---- 他のゴーストへ切り替え -----------------------------------------------------------
 OnGhostChanging
 {
-	S.DontExecuteBaseID = 1
 	_script = GhostChangeCallCore(EMS_GC_CHANGING)
 
 	if ! _script || STRLEN(_script) == 0 {
@@ -88,7 +87,6 @@ OnGhostChanging
 //---- 他のゴーストから切り替り ---------------------------------------------------------
 OnGhostChanged
 {
-	S.DontExecuteBaseID = 1
 	_script = GhostChangeCallCore(EMS_GC_CHANGED)
 
 	if ! _script || STRLEN(_script) == 0 {
@@ -104,7 +102,6 @@ OnGhostChanged
 //---- 他のゴーストを呼び出し -----------------------------------------------------------
 OnGhostCalling
 {
-	S.DontExecuteBaseID = 1
 	_script = GhostChangeCallCore(EMS_GC_CALLING)
 	_script
 }
@@ -112,7 +109,6 @@ OnGhostCalling
 //---- 他のゴーストから呼び出された ---------------------------------------------------------
 OnGhostCalled
 {
-	S.DontExecuteBaseID = 1
 	_script = GhostChangeCallCore(EMS_GC_CALLED)
 
 	if ! _script || STRLEN(_script) == 0 {
@@ -128,10 +124,9 @@ OnGhostCalled
 //---- 他のゴーストの呼び出しが終わった ---------------------------------------------------------
 OnGhostCallComplete
 {
-	S.DontExecuteBaseID = 1
 	_script = GhostChangeCallCore(EMS_GC_CALLCOMPLETE)
 	if _script && STRLEN(_script) {
-		S.SetDelayEvent('OnGhostCallCompleteDelayEvent',1,_script)
+		SHIORI3FW.SetDelayEvent('OnGhostCallCompleteDelayEvent',1,_script)
 	}
 }
 
@@ -154,8 +149,8 @@ OnEMGhostClosed
 OnOtherGhostClosed
 {
 	ghostcloseevent_notified = 1
-	if S.GetDelayEvent[0] == 'OnEMGhostClosed' {
-		S.SetDelayEvent('',0)
+	if SHIORI3FW.GetDelayEvent[0] == 'OnEMGhostClosed' {
+		SHIORI3FW.SetDelayEvent('',0)
 	}
 	
 	if ! config_ghostclose_event_disable {

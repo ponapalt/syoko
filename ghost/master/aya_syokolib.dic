@@ -1,0 +1,438 @@
+/*-------------------------------------------------------------------------------------------
+ *  翔子の汎用関数 (E.*)
+ *
+ *  旧システム辞書 aya_shiori3.dic (umeici の辞書を C.Ponapalt が改造したもの) にあった
+ *  E.* の関数を、システム辞書を yaya-dic に移したときにゴースト側へ移したもの。
+ *  E.RegisterTempVar は、システム辞書の SHIORI3FW.RegisterTempVar に置き換えた。
+ * ------------------------------------------------------------------------------------------
+*/
+
+//---- SakuraScriptの除去 -------------------------------------------
+E.RemoveSakuraScript
+{
+	_text = RE_REPLACE(_argv[0],'\\_{0,2}[a-zA-Z0-9*!&]([0-9]|\[("([^"]|\\")+?"|([^\]]|\\\])+?)+?\])?','')
+	_text = REPLACE(_text,'\\','\')
+	_text;
+}
+
+//---- 長さをきっちり調節
+E.MakeJustText
+{
+	_text = E.MakeLongText(_argv[0],_argv[1])
+	if _text != _argv[0] { //短すぎた
+		_text
+		return
+	}
+	
+	_text = E.MakeShortText(_argv[0],_argv[1])
+	_text
+}
+
+//---- 後ろにスペースを補完する関数 (from和音）
+E.MakeLongText
+{
+	_menuitem = _argv[0]
+	_len = _argv[1] - GETSTRBYTES(_menuitem,127)
+	if _len <= 0 {
+		_menuitem;
+		return
+	}
+	
+	_menuitem += SUBSTR('　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　',0,_len / 2)
+	
+	if _len % 2 > 0 {
+		_menuitem += " "
+	}
+	_menuitem;
+}
+
+//---- 適当な長さで切る -------------------------------------------
+E.MakeShortText
+{
+	if _argc < 2 {
+		'';
+		return;
+	}
+	
+	_num = _argv[1] / 2
+	_len = STRLEN(_argv[0])
+	_text = ''
+	
+	if _num >= _len {
+		_argv[0]
+		return;
+	}
+	
+	_lendiff = 0
+	while 1 {
+		_text = SUBSTR(_argv[0],0,_num)
+		
+		_lendiff = GETSTRBYTES(_text,127) - _argv[1] + 1
+		if _lendiff >= 0 {
+			break;
+		}
+		_num += 1
+		if _num >= _len {
+			break;
+		}
+	}
+	
+	if _num >= _len {
+		_argv[0]
+	}
+	else {
+		_text = SUBSTR(_argv[0],0,_num - 1)
+		if _lendiff > 0 {
+			_text += '..'
+		}
+		else {
+			_text += '...'
+		}
+		_text;
+	}
+}
+
+//---- 辞書で使われる文字の変換 -------------------------------------------
+E.TranslateSystemChar
+{
+	_text = _argv[0]
+	_text = RE_REPLACE(_text,"[ \t!%(CHR(0x22))%(CHR(0x25))%(CHR(0x27))#$%&()*+,-/:;<=>?@\[\]`{|}~]",'_')
+	_text = REPLACE(_text,'_in_','_')
+	_text = RE_REPLACE(_text,'_+','_')
+	_text
+}
+
+//---- 遅延展開 -------------------------------------------
+E.EvalEmbedValue
+{
+	if STRSTR(_argv[0],'"',0) < 0 { //"がないときはふつうの処理でいい
+		EVAL('"' + _argv[0] + '"')
+		return
+	}
+	
+	_text = _argv[0]
+	_result = "''"
+	
+	while 1 {
+		_array = SPLIT(_text,'%(',2) // )
+		
+		if STRLEN(_array[0]) != 0 {
+			_result += ' + "' + REPLACE(_array[0],'"','%(CHR(0x22))') + '"'
+		}
+		
+		if ! _array[1] {
+			break
+		}
+		
+		_pos = 0    //現在の処理位置
+		_pare = 1   //括弧ネスト段数
+		_open = 0   //開き括弧
+		_close = 0  //閉じ括弧
+		_dq = 0     //ダブルクォート
+		_dqend = 0  //ダブルクォート終了
+		_qt = 0     //クォート
+		_qtend = 0  //クォート終了
+		_eq = ''    //式と処理結果
+		_text = _array[1]
+		_len = STRLEN(_text)    //長さ
+		
+		while 1 {
+			_open  = STRSTR(_text,'(',_pos)
+			_close = STRSTR(_text,')',_pos)
+			_dq    = STRSTR(_text,'"',_pos)
+			_qt    = STRSTR(_text,"'",_pos)
+			
+			if _open < 0 && _close < 0 && _dq < 0 && _qt < 0 {
+				_pos = -1 //異常
+				break
+			}
+
+			if _open < 0 { _open = _len }
+			if _close < 0 { _close = _len }
+			if _dq < 0 { _dq = _len }
+			if _qt < 0 { _qt = _len }
+			
+			if _qt < _open && _qt < _close {
+				_qtend = STRSTR(_text,"'",_qt + 1)
+				if _qtend < 0 {
+					_pos = -1 //異常
+					break
+				}
+				_pos = _qtend + 1
+				continue
+			}
+			elseif _dq < _open && _dq < _close {
+				_dqend = STRSTR(_text,'"',_dq + 1)
+				if _dqend < 0 {
+					_pos = -1 //異常
+					break
+				}
+				_pos = _dqend + 1
+				continue
+			}
+			
+			if _open < _close {
+				_pare += 1
+				_pos = _open + 1
+			}
+			else {
+				_pare -= 1
+				_pos = _close + 1
+				if _pare <= 0 {
+					break
+				}
+			}
+		}
+		
+		if _pos < 0 { //異常時
+			_result += " + '" + '%(' + _text + "'" //文字列として扱う)
+			break
+		}
+		else {
+			if _pos > 1 { //少なくとも1文字以上の式
+				_eq = SUBSTR(_text,0,_pos - 1)
+				_result += " + '" + REPLACE(TOSTR(EVAL(_eq)),"'","' + CHR(0x27) + '") + "'"
+			}
+			_text = ERASE(_text,0,_pos)
+			
+			if STRLEN(_text) == 0 {
+				break
+			}
+		}
+	}
+	
+	if _result {
+		EVAL(RE_REPLACE(_result,"(''[ \t]+\+[ \t]+|[ \t]+\+[ \t]+'')",''))
+	}
+}
+
+//---- ->半角数字 -------------------------------------------
+E.ConvertToNum
+{
+	_from = TOSTR(_argv[0])
+	_n = STRLEN(_from)
+	_found = -1
+	_s = ''
+	_c = ''
+	_cvfrom = '０１２３４５６７８９　－＋'
+	_cvto   = '0123456789 -+'
+	for _i = 0 ; _i < _n ; _i++ {
+		_c = SUBSTR(_from,_i,1)
+		_found = STRSTR(_cvfrom,_c,0)
+		if _found >= 0 {
+			_s += SUBSTR(_cvto,_found,1)
+		}
+		else {
+			_found = STRSTR(_cvto,_c,0)
+			if _found >= 0 {
+				_s += _c
+			}
+		}
+	}
+	TOINT(_s);
+}
+
+//---- ->全角/半角数字 -------------------------------------------
+// _argv[0] == 1 全角に  == 0 半角に
+E.ConvertCharWidth
+{
+	_from = TOSTR(_argv[0])
+	_n = STRLEN(_from)
+	_found = -1
+	_s = ''
+	_c = ''
+	
+	_cvfrom = '0123456789 -+'
+	_cvto   = '０１２３４５６７８９　－＋'
+	if _argv[0] == 0 {
+		_tmp = _cvfrom
+		_cvfrom = _cvto
+		_cvto = _tmp
+	}
+	
+	for _i = 0 ; _i < _n ; _i++ {
+		_c = SUBSTR(_from,_i,1)
+		_found = STRSTR(_cvfrom,_c,0)
+		if _found >= 0 {
+			_s += SUBSTR(_cvto,_found,1)
+		}
+		else {
+			_s += _c
+		}
+	}
+	_s;
+}
+
+//---- 並行しゃべり -------------------------------------------
+E.Parallel
+{
+	_textarray  = IARRAY
+	_scopearray = IARRAY
+	_scopenum = 0
+	_maxlen = 0
+	_textlenarray = IARRAY
+	
+	for _i = 0 ; _i < _argc ; _i++ {
+		_type = GETTYPE(_argv[_i])
+		if _type == 1 { //整数
+			_scopearray[_scopenum] = _argv[_i]
+		}
+		elseif _type == 3 { //文字列
+			_textarray ,= _argv[_i]
+
+			_textlenarray[_scopenum] = STRLEN(_argv[_i])
+			if _maxlen < _textlenarray[_scopenum] {
+				_maxlen = _textlenarray[_scopenum]
+			}
+			
+			if ARRAYSIZE(_scopearray) <= _scopenum { //スコープ初期化
+				_scopearray[_scopenum] = _scopenum
+			}
+			_scopenum += 1
+		}
+	}
+	
+	_curposarray = IARRAY
+	for _i = 0 ; _i < _scopenum ; _i++ {
+		_curposarray ,= 0
+	}
+	
+	_nextpos = 0       //文字切り出し計算用
+	_j = 0             //内側ループ変数
+	_result = ''       //結果スクリプト
+	_lastscope = -1    //直前のスコープ
+	_temptext = IARRAY //分割後の文字列を一時保存
+	_outcount = 0      //クイックセッション制御用カウンタ
+	
+	_isreverse = 0     //出力スクリプト最適化のためのHack
+	_joinpos = 0           //同上
+	
+	for _i = 0 ; _i < _maxlen ; _i++ {
+		for _j = 0 ; _j < _scopenum ; _j++ {
+			_nextpos = (_i * _textlenarray[_j] / _maxlen) + 1
+			if _curposarray[_j] < _nextpos {
+				_temptext[_j] = SUBSTR(_textarray[_j],_curposarray[_j],1)
+				_curposarray[_j] = _nextpos
+			}
+			else {
+				_temptext[_j] = ''
+			}
+		}
+		
+		_outcount = 0
+		
+		for _j = 0 ; _j < _scopenum ; _j++ {
+			if _isreverse {
+				_joinpos = _scopenum - _j - 1
+			}
+			else {
+				_joinpos = _j
+			}
+			
+			if ! STRLEN(_temptext[_joinpos]) {
+				continue
+			}
+			
+			_outcount += 1
+			if _outcount == 2 { //2つめ以降はクイックセッションでウェイトなし
+				_result += '\_q'
+			}
+			
+			if _lastscope != _scopearray[_joinpos] {
+				_lastscope = _scopearray[_joinpos]
+				
+				if _lastscope == 0 {
+					_result += '\h'
+				}
+				elseif _lastscope == 1 {
+					_result += '\u'
+				}
+				else {
+					_result += "\p[%(_lastscope)]"
+				}
+			}
+			_result += _temptext[_joinpos]
+		}
+		
+		if _outcount >= 2 { //クイックセッション解除
+			_result += '\_q'
+		}
+		_isreverse = ! _isreverse
+	}
+	
+	_result
+}
+
+/*-------------------------------------------------------------------------------------------------
+	配列ソート関数 for AYA5
+	By ちに
+-------------------------------------------------------------------------------------------------*/
+E.SortArray.Ssort
+{
+	_array = _argv
+	_arraysize = _argc
+	_assist = ''
+
+	for _i = 0; _i <= (_arraysize - 1); _i++ {
+		for _j = _i; _j <= _arraysize; _j++ {
+			if _array[_i] > _array[_j] {	// >:小さい順　<:大きい順
+				_assist = _array[_i]
+				_array[_i] = _array[_j]
+				_array[_j] = _assist
+			}
+		}
+	}
+	_array
+}
+
+
+E.SortArray.Qsort
+{
+	_left = _argv[0]
+	_right = _argv[1]
+	_last = 0
+	_array = SPLIT(_argv[2],",")
+
+	if _left >= _right {
+		_argv[2] = TOSTR(_array)
+		return
+	}
+
+	_temp = (_left + _right) / 2
+	E.Swap(&_array[_left], &_array[_temp])
+	_last = _left
+	for _i = _left + 1; _i <= _right; _i++ {
+		if _array[_i] < _array[_left] {
+			_last += 1
+			E.Swap(&_array[_last], &_array[_i])
+		}
+	}
+	E.Swap(&_array[_left], &_array[_last])
+	_last -= 1
+	_array = TOSTR(_array)
+	E.SortArray.Qsort(_left, _last, &_array)
+	_last += 1
+	E.SortArray.Qsort(_last, _right, &_array)
+	_argv[2] = _array
+}
+
+
+E.Swap
+{
+	_temp = _argv[0]
+	_argv[0] = _argv[1]
+	_argv[1] = _temp
+}
+
+
+//---- お気に入りメニュー変換 -------------------------------------------
+E.LinkMenuConvert
+{
+	_text = ''
+	_data = IARRAY
+	for _i = 0 ; _i < _argc ; _i++ {
+		_data = (RE_SPLIT(_argv[_i],'[ \t]*\|[ \t]*'),'','') //ダミー
+		_text += "%(_data[0])%(CHR(1))%(_data[1])%(CHR(1))%(_data[2])%(CHR(1))%(CHR(2))"
+	}
+	_text;
+}

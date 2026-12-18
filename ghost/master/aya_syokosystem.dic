@@ -53,7 +53,7 @@ OnNotifyUserInfo
 }
 
 //---- basewareversion ----------------------------------------------------------------
-WORD_basewareversion
+On_basewareversion
 {
 	basewareversion = reference[0]
 	if reference[1] != ""
@@ -61,16 +61,6 @@ WORD_basewareversion
 		basewarename = reference[1]
 		basewarename_defined = 1
 	}
-}
-
-sakuraname
-{
-	'翔子'
-}
-
-keroname
-{
-	'師匠'
 }
 
 OnUserInput

@@ -1,23 +1,35 @@
-///////// 文　ゴーストテンプレート
-///////// aya.txt (設定ファイル)
-///////// copyright (C) 2002-2003 umeici.
+//******************************************************************************
+// yaya.txt (basic settings of YAYA)
+// Keep this file ASCII only: YAYA reads it in the default code page of the OS.
+//******************************************************************************
+
+//---- character codes ----------------------------------------------------------
 charset,UTF-8
+charset.dic,UTF-8
+charset.output,UTF-8
+charset.file,UTF-8
+charset.save,UTF-8
+charset.save.old,UTF-8
+charset.extension,UTF-8
 
-//---- 読み込む辞書 ---------------------------------------------------------------------
-dic, aya_shiori3.dic		// 文 ver.3 形式辞書制御辞書
-dic, aya_word.dic		// 単語辞書
-dic, aya_string.dic		// 文字列リソース辞書
-dic, aya_aitalk.dic		// ランダムトーク辞書
-dic, aya_bootend.dic		// 起動/終了/切り替えトーク辞書
-dic, aya_communicate.dic	// コミュニケート辞書
-dic, aya_mouse.dic		// マウス入力関連辞書
-dic, aya_menu.dic		// メニュー処理辞書
-dic, aya_etc.dic		// 種々のイベント辞書
-dic, aya_userinput.dic		//インプットボックス
-dic, aya_syokosystem.dic //システム
+//---- system dictionary (yaya-dic, a git submodule) ----------------------------
+// It must be read before the dictionaries of the ghost.
+dicdir,system
 
-dic, aya_ghostchange_core.dic		//ゴースト切替（こっち先）
-dic, aya_ghostchange.dic			//ゴースト切替
+//---- dictionaries of the ghost --------------------------------------------------
+dic,aya_syokolib.dic
+dic,aya_word.dic
+dic,aya_string.dic
+dic,aya_aitalk.dic
+dic,aya_bootend.dic
+dic,aya_communicate.dic
+dic,aya_mouse.dic
+dic,aya_menu.dic
+dic,aya_etc.dic
+dic,aya_userinput.dic
+dic,aya_syokosystem.dic
+dic,aya_ghostchange_core.dic
+dic,aya_ghostchange.dic
 
-//---- 実行ログ -------------------------------------------------------------------------
-//log, ayame.log
+//---- log ----------------------------------------------------------------------
+//log,ayame.log
