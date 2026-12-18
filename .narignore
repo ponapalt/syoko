@@ -1,0 +1,53 @@
+# Files excluded when creating the .nar (gitignore syntax).
+# Used by SSP and by build-nar.ps1 of ukagaka-developer. .updateignore includes this file.
+# https://ukatech.shillest.net/ukadoc-spec/descript_install.html
+
+# git metadata (ghost/master/dic/system is a plain folder in the nar, not a submodule)
+.git
+.gitmodules
+
+# needed only by network updates (.updateignore includes it again)
+/delete.txt
+
+# network update files
+updates2.dau
+updates.txt
+
+# runtime data
+profile/
+yaya_variable.cfg
+
+# new versions left by update-shiori.ps1 (YAYA), waiting to be merged
+*.yaya-dic-new
+
+# repository files of the yaya-dic submodule (ghost/master/dic/system, or ghost/master/system in some ghosts)
+/ghost/master/dic/system/.github/
+/ghost/master/dic/system/.vscode/
+/ghost/master/dic/system/.gitattributes
+/ghost/master/dic/system/LICENSE
+/ghost/master/dic/system/README.md
+/ghost/master/system/.github/
+/ghost/master/system/.vscode/
+/ghost/master/system/.gitattributes
+/ghost/master/system/LICENSE
+/ghost/master/system/README.md
+
+# files for developing the ghost with ukagaka-developer (not shipped in the nar or in network updates)
+/AGENTS.md
+/CLAUDE.md
+/GHOST.md
+/.mcp.json
+/.claude/
+/.agents/
+/build/
+
+# files of the repository (git, editor, GitHub); the nar does not need them
+/.github/
+/.gitignore
+/.gitattributes
+/.editorconfig
+/.narignore
+/.updateignore
+
+# balloon images of sstp.ps1 -Balloon, left only when the script was stopped midway
+/ghost/master/devkit-balloon-*/
