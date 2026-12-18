@@ -1,40 +1,40 @@
 ------------------------------------------------
-�����W�ł��t�@�C�^�[�Ďq��
-�@ By : �Ďq�J���`�[��
+■レジ打ちファイター翔子■
+　 By : 翔子開発チーム
 ------------------------------------------------
 
-������͉��H
+■これは何？
 
-�u�f���v�܂��͂��̌݊������n��œ��삷��L�����N�^�[�f�[�^�A�ʏ́u�S�[�X�g�v�ł��B
-SSP�ECROW�Ȃǂœ��삵�܂��B
-
-
-������K�{�^������
-
-�K�{�F�u�f���v�܂��͂��̌݊������n
-�����FSSP�ŐV�Ł^CROW�ŐV��
+「伺か」またはその互換処理系上で動作するキャラクターデータ、通称「ゴースト」です。
+SSP・CROWなどで動作します。
 
 
-�����̑�
+■動作必須／推奨環境
 
-�E�z�z���^�A����F�ɂႲ�Ȑ�����
-�@http://www6.airnet.ne.jp/nyago/
-
-�E�T�|�[�g�FSSP BUGTRAQ
-�@http://shillest.net/home/syoko/
+必須：「伺か」またはその互換処理系
+推奨：SSP最新版／CROW最新版
 
 
-���ӎ�
+■その他
 
-�E�����₷���g�����̂���ėp�x�u���v�̍��umeici����B
-�@http://members.jcom.home.ne.jp/umeici/
+・配布元／連絡先：にゃごな声溜め
+　http://www6.airnet.ne.jp/nyago/
 
-�E�t���[�p�[�c�u�܂�Ձ[�v�̍�ҁAwat����B
-�@http://rottenheaven.at.infoseek.co.jp/
-�@http://watwhat.hp.infoseek.co.jp/
+・サポート：SSP BUGTRAQ
+　http://shillest.net/home/syoko/
 
-�E�l�^�̎킪��R�]����ASSTP Bottle�̎Q���҂̊F����B
-�@http://bottle.mikage.to/
 
-�c�c�ɁA�ӎ����B
+■謝辞
+
+・扱いやすく拡張性のある汎用栞「文」の作者umeiciさん。
+　http://members.jcom.home.ne.jp/umeici/
+
+・フリーパーツ「まんぷー」の作者、watさん。
+　http://rottenheaven.at.infoseek.co.jp/
+　http://watwhat.hp.infoseek.co.jp/
+
+・ネタの種が沢山転がる、SSTP Bottleの参加者の皆さん。
+　http://bottle.mikage.to/
+
+……に、謝辞を。
 

@@ -1,4 +1,4 @@
-﻿#define USERNAME_KEISYOUDEFINE "さん|くん|ちゃん|様|さま|殿"
+#define USERNAME_KEISYOUDEFINE "さん|くん|ちゃん|様|さま|殿"
 
 OnUserInput.USERNAME
 {

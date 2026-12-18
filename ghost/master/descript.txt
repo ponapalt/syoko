@@ -1,13 +1,13 @@
-charset,Shift_JIS
+charset,UTF-8
 type,ghost
 
 craftman,syoko developing team
-craftmanw,[SSPBT/GL02]ãÄqŠJ”­ƒ`[ƒ€
+craftmanw,[SSPBT/GL02]ç¿”å­é–‹ç™ºãƒãƒ¼ãƒ 
 craftmanurl,http://www6.airnet.ne.jp/nyago/
 
-name,ƒŒƒW‘Å‚¿ƒtƒ@ƒCƒ^[ãÄq
-sakura.name,ãÄq
-kero.name,t 
+name,ãƒ¬ã‚¸æ‰“ã¡ãƒ•ã‚¡ã‚¤ã‚¿ãƒ¼ç¿”å­
+sakura.name,ç¿”å­
+kero.name,å¸«åŒ 
 
 shiori,yaya.dll
 

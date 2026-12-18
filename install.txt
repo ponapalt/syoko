@@ -1,4 +1,4 @@
-charset,Shift_JIS
+charset,UTF-8
 type,ghost
-name,ƒŒƒW‘Å‚¿ƒtƒ@ƒCƒ^[ãÄq
+name,ãƒ¬ã‚¸æ‰“ã¡ãƒ•ã‚¡ã‚¤ã‚¿ãƒ¼ç¿”å­
 directory,syoko

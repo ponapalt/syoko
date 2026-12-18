@@ -1,4 +1,4 @@
-﻿//通常メニュー
+//通常メニュー
 MenuItem
 {
 	E.MakeLongText(_argv[0],46)

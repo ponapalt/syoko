@@ -1,12 +1,12 @@
-charset,Shift_JIS
+charset,UTF-8
 type,shell
-name,マスター
+name,繝槭せ繧ｿ繝ｼ
 sakura.balloon.offsetx,50
 sakura.balloon.offsety,30
 kero.balloon.offsetx,20
 kero.balloon.offsety,110
 craftman,nyago
-craftmanw,にゃご
+craftmanw,縺ｫ繧�縺�
 craftmanurl,http://www6.airnet.ne.jp/nyago/
 menu.background.bitmap.filename,menu_background.png
 menu.foreground.bitmap.filename,menu_foreground.png
